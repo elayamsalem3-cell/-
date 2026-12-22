@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הפועל באר שבע 1</title>
+<meta name="theme-color" content="#d4202a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="הפועל ב״ש 1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--text:#1a1a1d;--muted:#6b6b73;--line:#e4e4e9;--accent:#d4202a;--win:#1f9d55;--loss:#d4202a;--draw:#8a8a93;--hl:#fdecec;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#111113;--card:#1c1c20;--text:#f2f2f4;--muted:#9c9ca6;--line:#2e2e35;--accent:#ff4d55;--win:#3ecf7f;--loss:#ff6b72;--draw:#8f8f99;--hl:#2e1b1d;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.45;
+padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+main{max-width:640px;margin:0 auto;padding:16px 14px 28px}
+header{background:var(--accent);color:#fff;border-radius:16px;padding:18px 16px;margin-bottom:12px}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;opacity:.92;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center}
+.stat b{display:block;font-size:20px;direction:ltr;unicode-bidi:isolate}
+.stat span{font-size:12px;color:var(--muted)}
+section,.banner{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.banner{font-size:14px}
+.banner button{font:inherit;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:8px 14px;margin-top:8px}
+h2{margin:0 0 10px;font-size:17px}
+.form{display:flex;gap:6px;align-items:center}
+.dot{width:24px;height:24px;border-radius:50%;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.w{background:var(--win)}.l{background:var(--loss)}.d{background:var(--draw)}
+.g{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.g:first-of-type{border-top:0}
+.when{font-size:13px;color:var(--muted);line-height:1.3}
+.when b{display:block;color:var(--text);font-size:14px}
+.opp{font-weight:600;font-size:15px}
+.opp small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.sc{min-width:54px;text-align:center;border-radius:8px;padding:5px 8px;color:#fff;font-weight:700;direction:ltr;unicode-bidi:isolate}
+.sc.none{background:transparent;color:var(--muted);border:1px dashed var(--line);font-weight:500}
+.next{background:var(--hl);border-radius:10px;padding:10px 12px;margin-bottom:6px}
+.next .lbl{font-size:12px;color:var(--accent);font-weight:700}
+.next .big{font-size:18px;font-weight:700}
+.next .sub{font-size:13px;color:var(--muted)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:340px;font-size:13px}
+th,td{padding:7px 4px;text-align:center;white-space:nowrap}
+th{color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);font-size:12px}
+td.n{text-align:start;white-space:normal;font-weight:500}
+td.gd{direction:ltr;unicode-bidi:isolate}
+tbody tr{border-bottom:1px solid var(--line)}
+tbody tr.cut{border-bottom:2px dashed var(--muted)}
+tbody tr.me{background:var(--hl);font-weight:700}
+tbody tr.me td.n{color:var(--accent)}
+td.pt{font-weight:700}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.tabs button{font:inherit;font-weight:600;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:first-of-type{border-top:0}
+summary{font-weight:700;padding:8px 0;cursor:pointer}
+summary small{font-weight:400;color:var(--muted);margin-inline-start:8px}
+.lr{display:grid;grid-template-columns:1fr 24px 12px 24px 1fr;gap:4px;align-items:center;padding:6px 0;font-size:14px}
+.lr .la{text-align:end}
+.lr .lb{text-align:start}
+.lr .s{text-align:center;font-weight:700}
+.lr .t{grid-column:span 3;text-align:center;color:var(--muted);font-size:13px}
+.note{font-size:12px;color:var(--muted);margin:8px 0 0}
+footer{font-size:12px;color:var(--muted);text-align:center;margin-top:4px}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<header><h1 id="tn">הפועל באר שבע 1</h1><p>ליגה עירונית (כיוונים) · כיתות ה–ו</p></header>
+<div class="banner" id="inst" hidden>אפשר להתקין את האפליקציה על הטלפון.<br><button id="instBtn" type="button">התקנה</button></div>
+<div class="banner" id="ios" hidden>להתקנה באייפון: לחצו על כפתור השיתוף בספארי ואז על ״הוסף למסך הבית״.</div>
+<div class="banner" id="err" hidden>לא הצלחנו לטעון את הנתונים. בדקו חיבור לאינטרנט ונסו שוב.</div>
+<nav class="tabs"><button type="button" id="t1" class="on" aria-pressed="true">הקבוצה שלנו</button><button type="button" id="t2" aria-pressed="false">שאר הליגה</button></nav>
+<div id="v1">
+<div class="stats" id="stats"></div>
+<section><h2>צורה אחרונה</h2><div class="form" id="form"></div></section>
+<section><h2>המשחקים הבאים</h2><div id="up"></div></section>
+<section><h2>תוצאות</h2><div id="res"></div><p class="note">השערים של הקבוצה שלנו מופיעים תמיד ראשונים.</p></section>
+<section><h2>טבלת הליגה</h2><div class="tw"><table><thead><tr><th>#</th><th style="text-align:start">קבוצה</th><th>מש׳</th><th>נצ׳</th><th>ת׳</th><th>הפ׳</th><th>שערים</th><th>נק׳</th></tr></thead><tbody id="tb"></tbody></table></div><p class="note">נצחון שווה 2 נקודות ותיקו נקודה אחת, כפי שמופיע באתר הליגה.</p></section>
+</div>
+<div id="v2" hidden><section><h2>משחקי שאר הליגה</h2><div id="lg"></div><p class="note">מוצגים רק משחקים של קבוצות אחרות. לחיצה על מחזור פותחת אותו.</p></section></div>
+<footer>הנתונים מתוך <a href="https://www.lig.co.il/league.aspx?l=47" target="_blank" rel="noopener">אתר הליגה</a>.<br>עודכן לאחרונה: <span id="upd">—</span></footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const fd = iso => iso.slice(8) + "/" + iso.slice(5, 7);
+const res = (a, b) => a > b ? "w" : a < b ? "l" : "d";
+const letter = { w: "נ", l: "ה", d: "ת" };
+const pad = n => String(n).padStart(2, "0");
+const getJson = async f => { const r = await fetch(f, { cache: "no-store" }); if (!r.ok) throw new Error(f); return r.json(); };
+
+function gameRow(x, score) {
+  const row = el("div", "g");
+  const w = el("div", "when"); w.append(el("b", null, fd(x.date)), document.createTextNode(x.time));
+  const o = el("div", "opp", x.opp); o.append(el("small", null, "מחזור " + x.round));
+  row.append(w, o, score);
+  return row;
+}
+
+function render(D) {
+  ["stats", "form", "up", "res", "tb", "lg"].forEach(id => $(id).replaceChildren());
+  $("tn").textContent = D.team;
+  document.title = D.team;
+  $("upd").textContent = new Date(D.updated).toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Jerusalem" });
+
+  const idx = D.table.findIndex(r => r.id === D.teamId);
+  const me = D.table[idx];
+  [[idx + 1, "מקום"], [me.pts, "נקודות"], [me.w + "–" + me.d + "–" + me.l, "נצ׳ ת׳ הפ׳"], [me.gf + "–" + me.ga, "שערים"]]
+    .forEach(([v, l]) => { const s = el("div", "stat"); s.append(el("b", null, v), el("span", null, l)); $("stats").append(s); });
+
+  const played = D.games.filter(g => g.gf !== null);
+  const upcoming = D.games.filter(g => g.gf === null);
+  played.slice(-5).forEach(g => { const k = res(g.gf, g.ga); $("form").append(el("div", "dot " + k, letter[k])); });
+  if (!played.length) $("form").append(el("span", "note", "עוד לא שוחקו משחקים"));
+
+  const now = new Date();
+  const today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+  if (!upcoming.length) $("up").append(el("p", "note", "אין משחקים נוספים בלוח כרגע."));
+  upcoming.forEach((g, i) => {
+    if (i === 0) {
+      const n = el("div", "next");
+      n.append(el("div", "lbl", g.date === today ? "היום" : g.date < today ? "ממתין לתוצאה" : "המשחק הבא"), el("div", "big", "נגד " + g.opp),
+        el("div", "sub", "מחזור " + g.round + " · " + fd(g.date) + " · " + g.time));
+      $("up").append(n);
+    } else {
+      $("up").append(gameRow(g, el("div", "sc none", "–")));
+    }
+  });
+  played.slice().reverse().forEach(g => $("res").append(gameRow(g, el("div", "sc " + res(g.gf, g.ga), g.gf + "–" + g.ga))));
+
+  const others = D.others || [];
+  const rounds = [...new Set(others.map(g => g.round))].sort((a, b) => b - a);
+  const lastPlayed = Math.max(0, ...others.filter(g => g.sa !== null).map(g => g.round));
+  if (!rounds.length) $("lg").append(el("p", "note", "אין נתונים על משחקי שאר הליגה."));
+  rounds.forEach(r => {
+    const list = others.filter(g => g.round === r);
+    const d = el("details"); d.open = r === lastPlayed;
+    const sm = el("summary", null, "מחזור " + r); sm.append(el("small", null, fd(list[0].date)));
+    d.append(sm);
+    list.forEach(g => {
+      const row = el("div", "lr");
+      row.append(el("span", "la", g.a));
+      if (g.sa !== null) row.append(el("span", "s", g.sa), el("span", "s", "–"), el("span", "s", g.sb));
+      else row.append(el("span", "t", g.time));
+      row.append(el("span", "lb", g.b));
+      d.append(row);
+    });
+    $("lg").append(d);
+  });
+
+  D.table.forEach((r, i) => {
+    const tr = el("tr", (r.id === D.teamId ? "me" : "") + (i === 7 ? " cut" : ""));
+    tr.append(el("td", null, i + 1), el("td", "n", r.name), el("td", null, r.p), el("td", null, r.w), el("td", null, r.d),
+      el("td", null, r.l), el("td", "gd", r.gf + "–" + r.ga), el("td", "pt", r.pts));
+    $("tb").append(tr);
+  });
+}
+
+async function load() {
+  try {
+    render(await getJson("data/data.json"));
+    $("err").hidden = true;
+  } catch (e) {
+    $("err").hidden = false;
+  }
+}
+
+let installEvent = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvent = e; $("inst").hidden = false; });
+$("instBtn").onclick = async () => { installEvent.prompt(); await installEvent.userChoice; $("inst").hidden = true; };
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) $("ios").hidden = false;
+
+[["t1", "v1"], ["t2", "v2"]].forEach(([btn]) => $(btn).onclick = () => {
+  [["t1", "v1"], ["t2", "v2"]].forEach(([b, v]) => {
+    $(b).classList.toggle("on", b === btn);
+    $(b).setAttribute("aria-pressed", String(b === btn));
+    $(v).hidden = b !== btn;
+  });
+});
+
+document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+load();
+</script>
+</body>
+</html>
