@@ -9,8 +9,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="הפועל ב״ש 1">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
 <style>
 :root{--bg:#f5f5f7;--card:#fff;--text:#1a1a1d;--muted:#6b6b73;--line:#e4e4e9;--accent:#d4202a;--win:#1f9d55;--loss:#d4202a;--draw:#8a8a93;--hl:#fdecec;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#111113;--card:#1c1c20;--text:#f2f2f4;--muted:#9c9ca6;--line:#2e2e35;--accent:#ff4d55;--win:#3ecf7f;--loss:#ff6b72;--draw:#8f8f99;--hl:#2e1b1d;color-scheme:dark}}
@@ -68,6 +68,27 @@ summary small{font-weight:400;color:var(--muted);margin-inline-start:8px}
 .lr .lb{text-align:start}
 .lr .s{text-align:center;font-weight:700}
 .lr .t{grid-column:span 3;text-align:center;color:var(--muted);font-size:13px}
+h3{margin:14px 0 6px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips:empty{display:none}
+.chip{background:rgba(255,255,255,.22);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+.banner.win{background:var(--win);border-color:var(--win);color:#fff;font-weight:700;font-size:17px;text-align:center}
+.cd{font-size:14px;font-weight:600;margin-top:4px}
+.acts{margin:10px 0 0}
+.btn{font:inherit;font-size:14px;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:8px 12px}
+.rec{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rc{background:var(--bg);border-radius:10px;padding:10px;text-align:right}
+.rc b{display:block;font-size:20px;direction:ltr;unicode-bidi:isolate;text-align:right}
+.rc span{font-size:12px;color:var(--muted)}
+.chart{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.bc{min-width:34px;flex:1;text-align:center;font-size:11px;color:var(--muted)}
+.bc span{display:block;direction:ltr;unicode-bidi:isolate}
+.bb{height:90px;display:flex;align-items:flex-end;justify-content:center;gap:2px}
+.bb i{display:block;width:10px;min-height:2px;border-radius:3px 3px 0 0}
+.bg{background:var(--win)}.br{background:var(--loss)}
+.cf{position:fixed;top:-30px;font-size:22px;pointer-events:none;z-index:9;animation:fall 3.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.cf{display:none}}
 .note{font-size:12px;color:var(--muted);margin:8px 0 0}
 footer{font-size:12px;color:var(--muted);text-align:center;margin-top:4px}
 footer a{color:var(--accent)}
@@ -75,16 +96,20 @@ footer a{color:var(--accent)}
 </head>
 <body>
 <main>
-<header><h1 id="tn">הפועל באר שבע 1</h1><p>ליגה עירונית (כיוונים) · כיתות ה–ו</p></header>
+<header><h1 id="tn">הפועל באר שבע 1</h1><p>ליגה עירונית (כיוונים) · כיתות ה–ו</p><div class="chips" id="chips"></div></header>
+<div class="banner win" id="win" hidden></div>
 <div class="banner" id="inst" hidden>אפשר להתקין את האפליקציה על הטלפון.<br><button id="instBtn" type="button">התקנה</button></div>
 <div class="banner" id="ios" hidden>להתקנה באייפון: לחצו על כפתור השיתוף בספארי ואז על ״הוסף למסך הבית״.</div>
-<div class="banner" id="err" hidden>לא הצלחנו לטעון את הנתונים. בדקו חיבור לאינטרנט ונסו שוב.</div>
+<div class="banner" id="err" hidden>אי אפשר לרענן עכשיו (אין חיבור לאינטרנט?). מוצגים הנתונים האחרונים ששמורים באפליקציה.</div>
 <nav class="tabs"><button type="button" id="t1" class="on" aria-pressed="true">הקבוצה שלנו</button><button type="button" id="t2" aria-pressed="false">שאר הליגה</button></nav>
 <div id="v1">
 <div class="stats" id="stats"></div>
 <section><h2>צורה אחרונה</h2><div class="form" id="form"></div></section>
-<section><h2>המשחקים הבאים</h2><div id="up"></div></section>
-<section><h2>תוצאות</h2><div id="res"></div><p class="note">השערים של הקבוצה שלנו מופיעים תמיד ראשונים.</p></section>
+<section><h2>המשחקים הבאים</h2><div id="up"></div>
+<p class="acts"><button type="button" class="btn" id="calBtn" hidden>📅 הוסף את המשחקים ליומן</button></p></section>
+<section><h2>תוצאות</h2><div id="res"></div><p class="note">השערים של הקבוצה שלנו מופיעים תמיד ראשונים.</p>
+<p class="acts"><button type="button" class="btn" id="shBtn" hidden>📤 שתפו את התוצאה האחרונה</button></p><p class="note" id="shOut" hidden></p></section>
+<section><h2>שיאים ונתונים</h2><div class="rec" id="rec"></div><h3>שערים בכל משחק</h3><div class="chart" id="chart"></div><p class="note">ירוק הם השערים שלנו, אדום השערים שספגנו.</p></section>
 <section><h2>טבלת הליגה</h2><div class="tw"><table><thead><tr><th>#</th><th style="text-align:start">קבוצה</th><th>מש׳</th><th>נצ׳</th><th>ת׳</th><th>הפ׳</th><th>שערים</th><th>נק׳</th></tr></thead><tbody id="tb"></tbody></table></div><p class="note">נצחון שווה 2 נקודות ותיקו נקודה אחת, כפי שמופיע באתר הליגה.</p></section>
 </div>
 <div id="v2" hidden><section><h2>משחקי שאר הליגה</h2><div id="lg"></div><p class="note">מוצגים רק משחקים של קבוצות אחרות. לחיצה על מחזור פותחת אותו.</p></section></div>
@@ -97,7 +122,48 @@ const fd = iso => iso.slice(8) + "/" + iso.slice(5, 7);
 const res = (a, b) => a > b ? "w" : a < b ? "l" : "d";
 const letter = { w: "נ", l: "ה", d: "ת" };
 const pad = n => String(n).padStart(2, "0");
+const nowIL = () => new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Jerusalem" }));
 const getJson = async f => { const r = await fetch(f, { cache: "no-store" }); if (!r.ok) throw new Error(f); return r.json(); };
+
+let nextGame = null, shareText = "", calGames = [], calTeam = "", celebrated = false;
+
+const countdown = g => {
+  const ms = new Date(g.date + "T" + g.time + ":00") - nowIL();
+  if (!(ms > 0)) return "";
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+  return "⏳ בעוד " + (d ? d + " ימים ו-" + h + " שעות" : h ? h + " שעות ו-" + m + " דקות" : m + " דקות");
+};
+const tick = () => { const e = $("cd"); if (e && nextGame) e.textContent = countdown(nextGame); };
+setInterval(tick, 30000);
+
+const icsText = () => {
+  const esc = t => t.replace(/[,;\\]/g, "\\$&");
+  const at = (g, plus) => g.date.replace(/-/g, "") + "T" + pad(+g.time.slice(0, 2) + plus) + g.time.slice(3, 5) + "00";
+  const stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, "");
+  const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//hapoel-bs1//he", "CALSCALE:GREGORIAN"];
+  calGames.forEach(g => L.push("BEGIN:VEVENT", "UID:bs1-" + g.date + "-" + g.round + "@hapoel-bs1", "DTSTAMP:" + stamp,
+    "DTSTART:" + at(g, 0), "DTEND:" + at(g, 1), "SUMMARY:" + esc("⚽ " + calTeam + " נגד " + g.opp), "END:VEVENT"));
+  L.push("END:VCALENDAR");
+  return L.join("\r\n");
+};
+
+function celebrate(g) {
+  if (celebrated || !g || g.gf <= g.ga) return;
+  let seen = 0;
+  try { seen = +localStorage.getItem("bs1-seen") || 0; } catch (e) {}
+  if (g.round <= seen) return;
+  celebrated = true;
+  try { localStorage.setItem("bs1-seen", g.round); } catch (e) {}
+  $("win").textContent = "🎉 ניצחון " + g.gf + "–" + g.ga + " על " + g.opp + "!";
+  $("win").hidden = false;
+  for (let i = 0; i < 36; i++) {
+    const s = el("span", "cf", ["🎉", "⚽", "⭐", "🥳"][i % 4]);
+    s.style.left = Math.random() * 96 + "vw";
+    s.style.animationDelay = Math.random() * 1.5 + "s";
+    document.body.append(s);
+    setTimeout(() => s.remove(), 6000);
+  }
+}
 
 function gameRow(x, score) {
   const row = el("div", "g");
@@ -108,7 +174,7 @@ function gameRow(x, score) {
 }
 
 function render(D) {
-  ["stats", "form", "up", "res", "tb", "lg"].forEach(id => $(id).replaceChildren());
+  ["stats", "form", "up", "res", "tb", "lg", "rec", "chart", "chips"].forEach(id => $(id).replaceChildren());
   $("tn").textContent = D.team;
   document.title = D.team;
   $("upd").textContent = new Date(D.updated).toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Jerusalem" });
@@ -123,7 +189,7 @@ function render(D) {
   played.slice(-5).forEach(g => { const k = res(g.gf, g.ga); $("form").append(el("div", "dot " + k, letter[k])); });
   if (!played.length) $("form").append(el("span", "note", "עוד לא שוחקו משחקים"));
 
-  const now = new Date();
+  const now = nowIL();
   const today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
   if (!upcoming.length) $("up").append(el("p", "note", "אין משחקים נוספים בלוח כרגע."));
   upcoming.forEach((g, i) => {
@@ -137,6 +203,49 @@ function render(D) {
     }
   });
   played.slice().reverse().forEach(g => $("res").append(gameRow(g, el("div", "sc " + res(g.gf, g.ga), g.gf + "–" + g.ga))));
+
+  // header chips, records, goals chart, countdown, share, calendar, celebration
+  const rank = idx + 1;
+  let streak = 0;
+  for (let i = played.length - 1; i >= 0 && played[i].gf > played[i].ga; i--) streak++;
+  let best = 0, run = 0;
+  played.forEach(g => { run = g.gf > g.ga ? run + 1 : 0; best = Math.max(best, run); });
+  const medal = { 1: "🥇 מקום ראשון", 2: "🥈 מקום שני", 3: "🥉 מקום שלישי" }[rank];
+  if (medal) $("chips").append(el("span", "chip", medal));
+  if (streak >= 2) $("chips").append(el("span", "chip", "🔥 " + streak + " ניצחונות ברצף"));
+
+  if (played.length) {
+    const big = played.reduce((m, g) => g.gf - g.ga > m.gf - m.ga ? g : m);
+    [[big.gf + "–" + big.ga, "הניצחון הגדול ביותר, נגד " + big.opp],
+     [best, "הרצף הארוך ביותר של ניצחונות"],
+     [(me.gf / me.p).toFixed(1), "שערים בממוצע למשחק"],
+     [played.filter(g => g.ga === 0).length, "משחקים בלי ספיגה"]]
+      .forEach(([v, l]) => { const c = el("div", "rc"); c.append(el("b", null, v), el("span", null, l)); $("rec").append(c); });
+    const mx = Math.max(1, ...played.map(g => Math.max(g.gf, g.ga)));
+    played.forEach(g => {
+      const c = el("div", "bc"), bars = el("div", "bb"), a = el("i", "bg"), b = el("i", "br");
+      a.style.height = g.gf / mx * 100 + "%";
+      b.style.height = g.ga / mx * 100 + "%";
+      bars.append(a, b);
+      c.append(bars, el("span", null, g.gf + "–" + g.ga));
+      $("chart").append(c);
+    });
+  }
+
+  nextGame = upcoming[0] || null;
+  const nx = document.querySelector("#up .next");
+  if (nx && nextGame) { const c = el("div", "cd"); c.id = "cd"; nx.append(c); tick(); }
+  calGames = upcoming; calTeam = D.team;
+  if ($("calBtn")) $("calBtn").hidden = !upcoming.length;
+
+  const last = played[played.length - 1];
+  if (last) {
+    const verb = last.gf > last.ga ? "ניצחה " + last.gf + "–" + last.ga + " את "
+      : last.gf < last.ga ? "הפסידה " + last.gf + "–" + last.ga + " ל" : "השוותה " + last.gf + "–" + last.ga + " עם ";
+    shareText = "⚽ " + D.team + " " + verb + last.opp + "!" + (rank === 1 ? " מקום ראשון בליגה 🥇" : "");
+    $("shBtn").hidden = false;
+  }
+  celebrate(last);
 
   const others = D.others || [];
   const rounds = [...new Set(others.map(g => g.round))].sort((a, b) => b - a);
@@ -166,13 +275,31 @@ function render(D) {
   });
 }
 
+/*SNAPSHOT_START*/
+const SNAPSHOT = {"updated":"2026-12-21T22:58:03+00:00","teamId":873,"team":"הפועל באר שבע 1","table":[{"id":873,"name":"הפועל באר שבע 1","p":10,"w":9,"d":0,"l":1,"gf":62,"ga":17,"pts":18},{"id":879,"name":"רמת נגב 1","p":8,"w":8,"d":0,"l":0,"gf":73,"ga":6,"pts":16},{"id":884,"name":"להבים 1","p":9,"w":8,"d":0,"l":1,"gf":55,"ga":21,"pts":16},{"id":946,"name":"מכבי ב\"ש","p":9,"w":7,"d":0,"l":2,"gf":41,"ga":22,"pts":14},{"id":881,"name":"להבים 2","p":9,"w":5,"d":0,"l":4,"gf":35,"ga":31,"pts":10},{"id":885,"name":"רמות כלניות","p":9,"w":4,"d":2,"l":3,"gf":48,"ga":46,"pts":10},{"id":874,"name":"הפועל באר שבע 2","p":9,"w":4,"d":1,"l":4,"gf":24,"ga":20,"pts":9},{"id":959,"name":"מ.כ. מיתר 1","p":9,"w":4,"d":1,"l":4,"gf":29,"ga":33,"pts":9},{"id":880,"name":"רמת נגב 2","p":8,"w":3,"d":2,"l":3,"gf":31,"ga":33,"pts":8},{"id":961,"name":"שדות נגב","p":8,"w":3,"d":1,"l":4,"gf":19,"ga":20,"pts":7},{"id":876,"name":"הפועל אשכול","p":9,"w":3,"d":1,"l":5,"gf":29,"ga":48,"pts":7},{"id":958,"name":"הפועל ב\"ש 3","p":9,"w":3,"d":0,"l":6,"gf":29,"ga":41,"pts":6},{"id":963,"name":"מ.ס. ב\"ש","p":9,"w":2,"d":2,"l":5,"gf":13,"ga":34,"pts":6},{"id":947,"name":"גילת ע\"ש נאור סיבוני","p":8,"w":0,"d":2,"l":6,"gf":9,"ga":31,"pts":2},{"id":960,"name":"מ.כ. מיתר 2","p":10,"w":0,"d":2,"l":8,"gf":18,"ga":61,"pts":2},{"id":962,"name":"עומר","p":9,"w":1,"d":0,"l":8,"gf":12,"ga":63,"pts":2}],"games":[{"round":1,"date":"2026-10-19","time":"16:00","opp":"מכבי ב\"ש","gf":7,"ga":1},{"round":2,"date":"2026-10-26","time":"18:00","opp":"גילת ע\"ש נאור סיבוני","gf":2,"ga":1},{"round":3,"date":"2026-11-02","time":"19:00","opp":"שדות נגב","gf":2,"ga":1},{"round":4,"date":"2026-11-09","time":"16:00","opp":"רמת נגב 2","gf":6,"ga":1},{"round":5,"date":"2026-11-16","time":"19:00","opp":"הפועל ב\"ש 3","gf":3,"ga":2},{"round":6,"date":"2026-11-23","time":"19:00","opp":"מ.כ. מיתר 2","gf":9,"ga":2},{"round":7,"date":"2026-11-30","time":"17:00","opp":"רמת נגב 1","gf":3,"ga":7},{"round":8,"date":"2026-12-07","time":"19:00","opp":"הפועל אשכול","gf":12,"ga":1},{"round":9,"date":"2026-12-14","time":"17:00","opp":"מ.ס. ב\"ש","gf":13,"ga":0},{"round":10,"date":"2026-12-21","time":"17:00","opp":"מ.כ. מיתר 2","gf":5,"ga":1},{"round":11,"date":"2026-12-28","time":"19:00","opp":"להבים 2","gf":null,"ga":null},{"round":12,"date":"2027-01-04","time":"19:00","opp":"עומר","gf":null,"ga":null}],"others":[{"round":1,"date":"2026-10-19","time":"16:00","a":"להבים 1","b":"גילת ע\"ש נאור סיבוני","sa":9,"sb":1},{"round":1,"date":"2026-10-19","time":"17:00","a":"הפועל אשכול","b":"מ.ס. ב\"ש","sa":2,"sb":0},{"round":1,"date":"2026-10-19","time":"17:00","a":"מ.כ. מיתר 2","b":"להבים 2","sa":1,"sb":6},{"round":1,"date":"2026-10-19","time":"18:00","a":"רמת נגב 1","b":"מ.כ. מיתר 1","sa":11,"sb":0},{"round":1,"date":"2026-10-19","time":"18:00","a":"הפועל באר שבע 2","b":"שדות נגב","sa":1,"sb":5},{"round":1,"date":"2026-10-19","time":"19:00","a":"רמות כלניות","b":"רמת נגב 2","sa":6,"sb":6},{"round":1,"date":"2026-10-19","time":"19:00","a":"הפועל ב\"ש 3","b":"עומר","sa":3,"sb":2},{"round":2,"date":"2026-10-26","time":"16:00","a":"הפועל אשכול","b":"מ.כ. מיתר 1","sa":5,"sb":5},{"round":2,"date":"2026-10-26","time":"16:00","a":"להבים 2","b":"רמת נגב 1","sa":0,"sb":11},{"round":2,"date":"2026-10-26","time":"17:00","a":"להבים 1","b":"שדות נגב","sa":4,"sb":2},{"round":2,"date":"2026-10-26","time":"17:00","a":"עומר","b":"מ.כ. מיתר 2","sa":4,"sb":2},{"round":2,"date":"2026-10-26","time":"18:00","a":"רמת נגב 2","b":"הפועל באר שבע 2","sa":4,"sb":3},{"round":2,"date":"2026-10-26","time":"19:00","a":"מכבי ב\"ש","b":"מ.ס. ב\"ש","sa":4,"sb":1},{"round":2,"date":"2026-10-26","time":"19:00","a":"הפועל ב\"ש 3","b":"רמות כלניות","sa":4,"sb":7},{"round":3,"date":"2026-11-02","time":"16:00","a":"רמת נגב 2","b":"להבים 1","sa":2,"sb":5},{"round":3,"date":"2026-11-02","time":"16:00","a":"רמת נגב 1","b":"עומר","sa":14,"sb":0},{"round":3,"date":"2026-11-02","time":"17:00","a":"מ.ס. ב\"ש","b":"מ.כ. מיתר 1","sa":0,"sb":4},{"round":3,"date":"2026-11-02","time":"17:00","a":"הפועל אשכול","b":"להבים 2","sa":3,"sb":8},{"round":3,"date":"2026-11-02","time":"18:00","a":"מ.כ. מיתר 2","b":"רמות כלניות","sa":6,"sb":13},{"round":3,"date":"2026-11-02","time":"18:00","a":"גילת ע\"ש נאור סיבוני","b":"מכבי ב\"ש","sa":1,"sb":3},{"round":3,"date":"2026-11-02","time":"19:00","a":"הפועל באר שבע 2","b":"הפועל ב\"ש 3","sa":2,"sb":3},{"round":4,"date":"2026-11-09","time":"16:00","a":"גילת ע\"ש נאור סיבוני","b":"שדות נגב","sa":2,"sb":2},{"round":4,"date":"2026-11-09","time":"17:00","a":"רמת נגב 1","b":"רמות כלניות","sa":12,"sb":0},{"round":4,"date":"2026-11-09","time":"17:00","a":"הפועל באר שבע 2","b":"מ.כ. מיתר 2","sa":5,"sb":0},{"round":4,"date":"2026-11-09","time":"18:00","a":"מ.כ. מיתר 1","b":"מכבי ב\"ש","sa":1,"sb":5},{"round":4,"date":"2026-11-09","time":"18:00","a":"הפועל אשכול","b":"עומר","sa":7,"sb":2},{"round":4,"date":"2026-11-09","time":"19:00","a":"מ.ס. ב\"ש","b":"להבים 2","sa":2,"sb":1},{"round":4,"date":"2026-11-09","time":"19:00","a":"הפועל ב\"ש 3","b":"להבים 1","sa":3,"sb":7},{"round":5,"date":"2026-11-16","time":"16:00","a":"להבים 2","b":"מ.כ. מיתר 1","sa":3,"sb":4},{"round":5,"date":"2026-11-16","time":"16:00","a":"הפועל אשכול","b":"רמות כלניות","sa":4,"sb":8},{"round":5,"date":"2026-11-16","time":"17:00","a":"גילת ע\"ש נאור סיבוני","b":"רמת נגב 2","sa":1,"sb":5},{"round":5,"date":"2026-11-16","time":"17:00","a":"להבים 1","b":"מ.כ. מיתר 2","sa":11,"sb":1},{"round":5,"date":"2026-11-16","time":"18:00","a":"רמת נגב 1","b":"הפועל באר שבע 2","sa":4,"sb":1},{"round":5,"date":"2026-11-16","time":"18:00","a":"עומר","b":"מ.ס. ב\"ש","sa":1,"sb":5},{"round":5,"date":"2026-11-16","time":"19:00","a":"שדות נגב","b":"מכבי ב\"ש","sa":1,"sb":2},{"round":6,"date":"2026-11-23","time":"16:00","a":"להבים 2","b":"מכבי ב\"ש","sa":4,"sb":3},{"round":6,"date":"2026-11-23","time":"16:00","a":"שדות נגב","b":"רמת נגב 2","sa":null,"sb":null},{"round":6,"date":"2026-11-23","time":"17:00","a":"מ.ס. ב\"ש","b":"רמות כלניות","sa":3,"sb":3},{"round":6,"date":"2026-11-23","time":"17:00","a":"להבים 1","b":"רמת נגב 1","sa":2,"sb":8},{"round":6,"date":"2026-11-23","time":"18:00","a":"מ.כ. מיתר 1","b":"עומר","sa":8,"sb":0},{"round":6,"date":"2026-11-23","time":"18:00","a":"הפועל אשכול","b":"הפועל באר שבע 2","sa":2,"sb":5},{"round":6,"date":"2026-11-23","time":"19:00","a":"הפועל ב\"ש 3","b":"גילת ע\"ש נאור סיבוני","sa":6,"sb":2},{"round":7,"date":"2026-11-30","time":"16:00","a":"גילת ע\"ש נאור סיבוני","b":"מ.כ. מיתר 2","sa":1,"sb":1},{"round":7,"date":"2026-11-30","time":"16:00","a":"שדות נגב","b":"הפועל ב\"ש 3","sa":5,"sb":3},{"round":7,"date":"2026-11-30","time":"17:00","a":"מ.כ. מיתר 1","b":"רמות כלניות","sa":6,"sb":2},{"round":7,"date":"2026-11-30","time":"18:00","a":"מ.ס. ב\"ש","b":"הפועל באר שבע 2","sa":1,"sb":1},{"round":7,"date":"2026-11-30","time":"18:00","a":"הפועל אשכול","b":"להבים 1","sa":2,"sb":8},{"round":7,"date":"2026-11-30","time":"19:00","a":"רמת נגב 2","b":"מכבי ב\"ש","sa":4,"sb":5},{"round":7,"date":"2026-11-30","time":"19:00","a":"עומר","b":"להבים 2","sa":1,"sb":8},{"round":8,"date":"2026-12-07","time":"16:00","a":"עומר","b":"מכבי ב\"ש","sa":1,"sb":10},{"round":8,"date":"2026-12-07","time":"16:00","a":"להבים 2","b":"רמות כלניות","sa":4,"sb":3},{"round":8,"date":"2026-12-07","time":"17:00","a":"מ.כ. מיתר 2","b":"שדות נגב","sa":0,"sb":3},{"round":8,"date":"2026-12-07","time":"17:00","a":"הפועל ב\"ש 3","b":"רמת נגב 2","sa":3,"sb":5},{"round":8,"date":"2026-12-07","time":"18:00","a":"מ.ס. ב\"ש","b":"להבים 1","sa":1,"sb":5},{"round":8,"date":"2026-12-07","time":"18:00","a":"גילת ע\"ש נאור סיבוני","b":"רמת נגב 1","sa":null,"sb":null},{"round":8,"date":"2026-12-07","time":"19:00","a":"מ.כ. מיתר 1","b":"הפועל באר שבע 2","sa":0,"sb":3},{"round":9,"date":"2026-12-14","time":"16:00","a":"גילת ע\"ש נאור סיבוני","b":"הפועל אשכול","sa":0,"sb":3},{"round":9,"date":"2026-12-14","time":"16:00","a":"הפועל באר שבע 2","b":"להבים 2","sa":3,"sb":1},{"round":9,"date":"2026-12-14","time":"17:00","a":"מ.כ. מיתר 1","b":"להבים 1","sa":1,"sb":4},{"round":9,"date":"2026-12-14","time":"18:00","a":"רמת נגב 1","b":"שדות נגב","sa":6,"sb":0},{"round":9,"date":"2026-12-14","time":"18:00","a":"רמת נגב 2","b":"מ.כ. מיתר 2","sa":4,"sb":4},{"round":9,"date":"2026-12-14","time":"19:00","a":"רמות כלניות","b":"עומר","sa":6,"sb":1},{"round":9,"date":"2026-12-14","time":"19:00","a":"הפועל ב\"ש 3","b":"מכבי ב\"ש","sa":2,"sb":8},{"round":10,"date":"2026-12-21","time":"16:00","a":"עומר","b":"הפועל באר שבע 2","sa":null,"sb":null},{"round":10,"date":"2026-12-21","time":"16:00","a":"הפועל ב\"ש 3","b":"מ.כ. מיתר 1","sa":null,"sb":null},{"round":10,"date":"2026-12-21","time":"17:00","a":"שדות נגב","b":"הפועל אשכול","sa":null,"sb":null},{"round":10,"date":"2026-12-21","time":"18:00","a":"מ.ס. ב\"ש","b":"גילת ע\"ש נאור סיבוני","sa":null,"sb":null},{"round":10,"date":"2026-12-21","time":"18:00","a":"רמות כלניות","b":"מכבי ב\"ש","sa":null,"sb":null},{"round":10,"date":"2026-12-21","time":"19:00","a":"רמת נגב 2","b":"רמת נגב 1","sa":null,"sb":null},{"round":10,"date":"2026-12-21","time":"19:00","a":"להבים 2","b":"להבים 1","sa":null,"sb":null},{"round":11,"date":"2026-12-28","time":"16:00","a":"רמת נגב 2","b":"הפועל אשכול","sa":null,"sb":null},{"round":11,"date":"2026-12-28","time":"16:00","a":"מ.כ. מיתר 1","b":"גילת ע\"ש נאור סיבוני","sa":null,"sb":null},{"round":11,"date":"2026-12-28","time":"17:00","a":"מ.כ. מיתר 2","b":"מכבי ב\"ש","sa":null,"sb":null},{"round":11,"date":"2026-12-28","time":"17:00","a":"הפועל ב\"ש 3","b":"רמת נגב 1","sa":null,"sb":null},{"round":11,"date":"2026-12-28","time":"18:00","a":"עומר","b":"להבים 1","sa":null,"sb":null},{"round":11,"date":"2026-12-28","time":"18:00","a":"שדות נגב","b":"מ.ס. ב\"ש","sa":null,"sb":null},{"round":11,"date":"2026-12-28","time":"19:00","a":"רמות כלניות","b":"הפועל באר שבע 2","sa":null,"sb":null},{"round":12,"date":"2027-01-04","time":"16:00","a":"הפועל באר שבע 2","b":"מכבי ב\"ש","sa":null,"sb":null},{"round":12,"date":"2027-01-04","time":"16:00","a":"רמת נגב 1","b":"מ.כ. מיתר 2","sa":null,"sb":null},{"round":12,"date":"2027-01-04","time":"17:00","a":"להבים 2","b":"גילת ע\"ש נאור סיבוני","sa":null,"sb":null},{"round":12,"date":"2027-01-04","time":"17:00","a":"רמת נגב 2","b":"מ.ס. ב\"ש","sa":null,"sb":null},{"round":12,"date":"2027-01-04","time":"18:00","a":"שדות נגב","b":"מ.כ. מיתר 1","sa":null,"sb":null},{"round":12,"date":"2027-01-04","time":"18:00","a":"הפועל ב\"ש 3","b":"הפועל אשכול","sa":null,"sb":null},{"round":12,"date":"2027-01-04","time":"19:00","a":"רמות כלניות","b":"להבים 1","sa":null,"sb":null}]};
+/*SNAPSHOT_END*/
+
+const PREVIEW = false;
+
 async function load() {
+  let D = SNAPSHOT, fetched = PREVIEW;
   try {
-    render(await getJson("data/data.json"));
-    $("err").hidden = true;
-  } catch (e) {
-    $("err").hidden = false;
+    const saved = JSON.parse(localStorage.getItem("bs1-data"));
+    if (saved && saved.updated > D.updated) D = saved;
+  } catch (e) {}
+  if (!PREVIEW) {
+    try {
+      const r = await fetch("data.json", { cache: "no-store" });
+      if (r.ok) {
+        const fresh = await r.json();
+        fetched = true;
+        if (fresh.updated >= D.updated) D = fresh;
+        try { localStorage.setItem("bs1-data", JSON.stringify(fresh)); } catch (e) {}
+      }
+    } catch (e) {}
   }
+  $("err").hidden = fetched;
+  render(D);
 }
 
 let installEvent = null;
@@ -180,6 +307,21 @@ addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvent 
 $("instBtn").onclick = async () => { installEvent.prompt(); await installEvent.userChoice; $("inst").hidden = true; };
 const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
 if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) $("ios").hidden = false;
+
+if ($("calBtn")) $("calBtn").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([icsText()], { type: "text/calendar;charset=utf-8" }));
+  a.download = "hapoel-bs1.ics";
+  document.body.append(a); a.click(); a.remove();
+};
+$("shBtn").onclick = async () => {
+  const out = $("shOut");
+  try { if (navigator.share) { await navigator.share({ text: shareText }); return; } } catch (e) { if (e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(shareText); out.textContent = "הטקסט הועתק: " + shareText; }
+  catch (e) { out.textContent = shareText; }
+  out.hidden = false;
+};
+$("win").onclick = () => { $("win").hidden = true; };
 
 [["t1", "v1"], ["t2", "v2"]].forEach(([btn]) => $(btn).onclick = () => {
   [["t1", "v1"], ["t2", "v2"]].forEach(([b, v]) => {
