@@ -12,8 +12,8 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <style>
-:root{--bg:#f5f5f7;--card:#fff;--text:#1a1a1d;--muted:#6b6b73;--line:#e4e4e9;--accent:#d4202a;--win:#1f9d55;--loss:#d4202a;--draw:#8a8a93;--hl:#fdecec;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#111113;--card:#1c1c20;--text:#f2f2f4;--muted:#9c9ca6;--line:#2e2e35;--accent:#ff4d55;--win:#3ecf7f;--loss:#ff6b72;--draw:#8f8f99;--hl:#2e1b1d;color-scheme:dark}}
+:root{--bgtop:#ffe1e3;--goldbg:#fff3c4;--blue:#2f6fed;--bg:#f5f5f7;--card:#fff;--text:#1a1a1d;--muted:#6b6b73;--line:#e4e4e9;--accent:#d4202a;--win:#1f9d55;--loss:#d4202a;--draw:#8a8a93;--hl:#fdecec;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bgtop:#3a1318;--goldbg:#3a3010;--blue:#6ea0ff;--bg:#111113;--card:#1c1c20;--text:#f2f2f4;--muted:#9c9ca6;--line:#2e2e35;--accent:#ff4d55;--win:#3ecf7f;--loss:#ff6b72;--draw:#8f8f99;--hl:#2e1b1d;color-scheme:dark}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.45;
@@ -22,7 +22,11 @@ main{max-width:640px;margin:0 auto;padding:16px 14px 28px}
 header{background:var(--accent);color:#fff;border-radius:16px;padding:18px 16px;margin-bottom:12px}
 header h1{margin:0;font-size:24px}
 header p{margin:4px 0 0;opacity:.92;font-size:14px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.mini{display:flex;justify-content:space-around;gap:4px}
+.mini b{display:block;font-size:20px}
+.mini span,.cap{font-size:12px;color:var(--muted)}
+.cap{margin-bottom:4px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center}
 .stat b{display:block;font-size:20px;direction:ltr;unicode-bidi:isolate}
 .stat span{font-size:12px;color:var(--muted)}
@@ -92,6 +96,59 @@ h3{margin:14px 0 6px;font-size:15px}
 .note{font-size:12px;color:var(--muted);margin:8px 0 0}
 footer{font-size:12px;color:var(--muted);text-align:center;margin-top:4px}
 footer a{color:var(--accent)}
+/* look v2: team colours, more life */
+body{background:linear-gradient(180deg,var(--bgtop),var(--bg) 340px) no-repeat,var(--bg)}
+header{position:relative;overflow:hidden;background:linear-gradient(135deg,#e0212b 0%,#a3141c 60%,#7d0e15 100%);box-shadow:0 8px 22px rgba(212,32,42,.35);padding:22px 18px}
+header::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 26px,transparent 26px 52px);pointer-events:none}
+header::after{content:"⚽";position:absolute;inset-inline-start:-14px;bottom:-30px;font-size:120px;opacity:.18;transform:rotate(-15deg)}
+header h1,header p,.chips{position:relative;z-index:1}
+header h1{font-size:28px;text-shadow:0 2px 6px rgba(0,0,0,.25)}
+.chip{background:rgba(255,255,255,.95);color:#a3141c;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.banner.win{background:linear-gradient(135deg,#1fbf6a,#128a4a);box-shadow:0 6px 16px rgba(31,157,85,.35)}
+.tabs button{box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.tabs button.on{background:linear-gradient(135deg,#e0212b,#a3141c);box-shadow:0 4px 12px rgba(212,32,42,.35)}
+.stat{position:relative;overflow:hidden;border:0;box-shadow:0 4px 14px rgba(0,0,0,.08);padding:14px 6px 10px}
+.stat::before{content:"";position:absolute;inset-inline:0;top:0;height:4px;background:var(--accent)}
+.stat:nth-child(1){background:linear-gradient(160deg,var(--goldbg),var(--card))}
+.stat:nth-child(1)::before{background:linear-gradient(90deg,#f5b301,#ffd95a)}
+.stat:nth-child(1) b{color:#d99a00;font-size:30px}
+.stat:nth-child(2) b{color:var(--accent);font-size:30px}
+.stat:nth-child(3)::before{background:var(--win)}
+.stat:nth-child(4)::before{background:var(--blue)}
+.mini div:first-child b{color:var(--win)}
+.mini div:last-child b{color:var(--loss)}
+.mini b{font-size:24px}
+section{border:0;box-shadow:0 4px 14px rgba(0,0,0,.07);position:relative;overflow:hidden}
+section::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--accent),#ff8a8f)}
+h2{font-size:18px}
+.dot{width:30px;height:30px;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.next{background:linear-gradient(135deg,#d4202a,#8f1118);color:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 6px 16px rgba(212,32,42,.35)}
+.next .lbl{color:#ffd1d3;letter-spacing:.5px}
+.next .big{font-size:21px}
+.next .sub,.next .cd{color:#fff;opacity:.92}
+.g{border-top:0;border-radius:12px;padding:10px 12px;margin-top:6px;background:var(--bg);border-inline-start:5px solid var(--line)}
+.g:first-of-type{margin-top:0}
+.g.rw{border-inline-start-color:var(--win);background:linear-gradient(to left,rgba(31,157,85,.14),transparent 75%),var(--bg)}
+.g.rl{border-inline-start-color:var(--loss);background:linear-gradient(to left,rgba(212,32,42,.14),transparent 75%),var(--bg)}
+.g.rd{border-inline-start-color:var(--draw)}
+.sc{font-size:16px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.rc{border-top:3px solid var(--accent)}
+.rc:nth-child(1){border-top-color:#f5b301}
+.rc:nth-child(3){border-top-color:var(--blue)}
+.rc:nth-child(4){border-top-color:var(--win)}
+.bb i{width:12px}
+.bg{background:linear-gradient(180deg,#3ee08a,#1f9d55)}
+.br{background:linear-gradient(180deg,#ff8a8f,#d4202a)}
+.btn{background:linear-gradient(135deg,#e0212b,#a3141c);box-shadow:0 3px 8px rgba(212,32,42,.3)}
+summary{color:var(--accent)}
+thead th{background:var(--bg)}
+tbody tr:nth-child(even){background:rgba(127,127,127,.07)}
+tbody tr.top1 td:first-child{color:#d99a00;font-weight:800;box-shadow:inset -4px 0 0 #f5b301}
+tbody tr.top2 td:first-child{color:#7b8794;font-weight:800;box-shadow:inset -4px 0 0 #aab2bd}
+tbody tr.top3 td:first-child{color:#b86b2b;font-weight:800;box-shadow:inset -4px 0 0 #cd7f32}
+tbody tr.me{background:linear-gradient(to left,var(--hl),transparent 90%)}
+tbody tr.me td{font-weight:800}
+td.pt{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -104,15 +161,15 @@ footer a{color:var(--accent)}
 <nav class="tabs"><button type="button" id="t1" class="on" aria-pressed="true">הקבוצה שלנו</button><button type="button" id="t2" aria-pressed="false">שאר הליגה</button></nav>
 <div id="v1">
 <div class="stats" id="stats"></div>
-<section><h2>צורה אחרונה</h2><div class="form" id="form"></div></section>
-<section><h2>המשחקים הבאים</h2><div id="up"></div>
+<section><h2>📈 צורה אחרונה</h2><div class="form" id="form"></div></section>
+<section><h2>📅 המשחקים הבאים</h2><div id="up"></div>
 <p class="acts"><button type="button" class="btn" id="calBtn" hidden>📅 הוסף את המשחקים ליומן</button></p></section>
-<section><h2>תוצאות</h2><div id="res"></div><p class="note">השערים של הקבוצה שלנו מופיעים תמיד ראשונים.</p>
+<section><h2>🏁 תוצאות</h2><div id="res"></div><p class="note">השערים של הקבוצה שלנו מופיעים תמיד ראשונים.</p>
 <p class="acts"><button type="button" class="btn" id="shBtn" hidden>📤 שתפו את התוצאה האחרונה</button></p><p class="note" id="shOut" hidden></p></section>
-<section><h2>שיאים ונתונים</h2><div class="rec" id="rec"></div><h3>שערים בכל משחק</h3><div class="chart" id="chart"></div><p class="note">ירוק הם השערים שלנו, אדום השערים שספגנו.</p></section>
-<section><h2>טבלת הליגה</h2><div class="tw"><table><thead><tr><th>#</th><th style="text-align:start">קבוצה</th><th>מש׳</th><th>נצ׳</th><th>ת׳</th><th>הפ׳</th><th>שערים</th><th>נק׳</th></tr></thead><tbody id="tb"></tbody></table></div><p class="note">נצחון שווה 2 נקודות ותיקו נקודה אחת, כפי שמופיע באתר הליגה.</p></section>
+<section><h2>🏆 שיאים ונתונים</h2><div class="rec" id="rec"></div><h3>⚽ שערים בכל משחק</h3><div class="chart" id="chart"></div><p class="note">ירוק הם השערים שלנו, אדום השערים שספגנו.</p></section>
+<section><h2>📊 טבלת הליגה</h2><div class="tw"><table><thead><tr><th>#</th><th style="text-align:start">קבוצה</th><th>מש׳</th><th>נצ׳</th><th>ת׳</th><th>הפ׳</th><th>בעד</th><th>נגד</th><th>נק׳</th></tr></thead><tbody id="tb"></tbody></table></div><p class="note">נצחון שווה 2 נקודות ותיקו נקודה אחת, כפי שמופיע באתר הליגה.</p></section>
 </div>
-<div id="v2" hidden><section><h2>משחקי שאר הליגה</h2><div id="lg"></div><p class="note">מוצגים רק משחקים של קבוצות אחרות. לחיצה על מחזור פותחת אותו.</p></section></div>
+<div id="v2" hidden><section><h2>🌍 משחקי שאר הליגה</h2><div id="lg"></div><p class="note">מוצגים רק משחקים של קבוצות אחרות. לחיצה על מחזור פותחת אותו.</p></section></div>
 <footer>הנתונים מתוך <a href="https://www.lig.co.il/league.aspx?l=47" target="_blank" rel="noopener">אתר הליגה</a>.<br>עודכן לאחרונה: <span id="upd">—</span></footer>
 </main>
 <script>
@@ -165,8 +222,8 @@ function celebrate(g) {
   }
 }
 
-function gameRow(x, score) {
-  const row = el("div", "g");
+function gameRow(x, score, cls) {
+  const row = el("div", "g" + (cls ? " " + cls : ""));
   const w = el("div", "when"); w.append(el("b", null, fd(x.date)), document.createTextNode(x.time));
   const o = el("div", "opp", x.opp); o.append(el("small", null, "מחזור " + x.round));
   row.append(w, o, score);
@@ -181,8 +238,17 @@ function render(D) {
 
   const idx = D.table.findIndex(r => r.id === D.teamId);
   const me = D.table[idx];
-  [[idx + 1, "מקום"], [me.pts, "נקודות"], [me.w + "–" + me.d + "–" + me.l, "נצ׳ ת׳ הפ׳"], [me.gf + "–" + me.ga, "שערים"]]
-    .forEach(([v, l]) => { const s = el("div", "stat"); s.append(el("b", null, v), el("span", null, l)); $("stats").append(s); });
+  const stat = (...kids) => { const c = el("div", "stat"); c.append(...kids); $("stats").append(c); };
+  const one = (v, l) => stat(el("b", null, v), el("span", null, l));
+  const many = (cap, pairs) => {
+    const m = el("div", "mini");
+    pairs.forEach(([v, l]) => { const c = el("div"); c.append(el("b", null, v), el("span", null, l)); m.append(c); });
+    stat(el("div", "cap", cap), m);
+  };
+  one(idx + 1, "מקום");
+  one(me.pts, "נקודות");
+  many("מאזן", [[me.w, "ניצחונות"], [me.d, "תיקו"], [me.l, "הפסדים"]]);
+  many("שערים", [[me.gf, "בעד"], [me.ga, "נגד"]]);
 
   const played = D.games.filter(g => g.gf !== null);
   const upcoming = D.games.filter(g => g.gf === null);
@@ -202,7 +268,7 @@ function render(D) {
       $("up").append(gameRow(g, el("div", "sc none", "–")));
     }
   });
-  played.slice().reverse().forEach(g => $("res").append(gameRow(g, el("div", "sc " + res(g.gf, g.ga), g.gf + "–" + g.ga))));
+  played.slice().reverse().forEach(g => $("res").append(gameRow(g, el("div", "sc " + res(g.gf, g.ga), g.gf + "–" + g.ga), "r" + res(g.gf, g.ga))));
 
   // header chips, records, goals chart, countdown, share, calendar, celebration
   const rank = idx + 1;
@@ -268,15 +334,15 @@ function render(D) {
   });
 
   D.table.forEach((r, i) => {
-    const tr = el("tr", (r.id === D.teamId ? "me" : "") + (i === 7 ? " cut" : ""));
+    const tr = el("tr", (r.id === D.teamId ? "me" : "") + (i === 7 ? " cut" : "") + (i < 3 ? " top" + (i + 1) : ""));
     tr.append(el("td", null, i + 1), el("td", "n", r.name), el("td", null, r.p), el("td", null, r.w), el("td", null, r.d),
-      el("td", null, r.l), el("td", "gd", r.gf + "–" + r.ga), el("td", "pt", r.pts));
+      el("td", null, r.l), el("td", null, r.gf), el("td", null, r.ga), el("td", "pt", r.pts));
     $("tb").append(tr);
   });
 }
 
 /*SNAPSHOT_START*/
-const SNAPSHOT = {"updated":"2026-12-22T05:37:56+00:00","teamId":873,"team":"הפועל באר שבע 1","table":[{"id":879,"name":"רמת נגב 1","p":9,"w":9,"d":0,"l":0,"gf":77,"ga":6,"pts":18},{"id":873,"name":"הפועל באר שבע 1","p":10,"w":9,"d":0,"l":1,"gf":62,"ga":17,"pts":18},{"id":884,"name":"להבים 1","p":9,"w":8,"d":0,"l":1,"gf":55,"ga":21,"pts":16},{"id":946,"name":"מכבי ב\"ש","p":10,"w":8,"d":0,"l":2,"gf":52,"ga":25,"pts":16},{"id":874,"name":"הפועל באר שבע 2","p":10,"w":5,"d":1,"l":4,"gf":27,"ga":21,"pts":11},{"id":959,"name":"מ.כ. מיתר 1","p":10,"w":5,"d":1,"l":4,"gf":32,"ga":35,"pts":11},{"id":881,"name":"להבים 2","p":9,"w":5,"d":0,"l":4,"gf":35,"ga":31,"pts":10},{"id":885,"name":"רמות כלניות","p":10,"w":4,"d":2,"l":4,"gf":51,"ga":57,"pts":10},{"id":961,"name":"שדות נגב","p":9,"w":4,"d":1,"l":4,"gf":25,"ga":23,"pts":9},{"id":880,"name":"רמת נגב 2","p":8,"w":3,"d":2,"l":3,"gf":31,"ga":33,"pts":8},{"id":963,"name":"מ.ס. ב\"ש","p":10,"w":3,"d":2,"l":5,"gf":16,"ga":34,"pts":8},{"id":876,"name":"הפועל אשכול","p":10,"w":3,"d":1,"l":6,"gf":32,"ga":54,"pts":7},{"id":958,"name":"הפועל ב\"ש 3","p":10,"w":3,"d":0,"l":7,"gf":31,"ga":44,"pts":6},{"id":947,"name":"גילת ע\"ש נאור סיבוני","p":10,"w":0,"d":2,"l":8,"gf":9,"ga":38,"pts":2},{"id":960,"name":"מ.כ. מיתר 2","p":10,"w":0,"d":2,"l":8,"gf":18,"ga":61,"pts":2},{"id":962,"name":"עומר","p":10,"w":1,"d":0,"l":9,"gf":13,"ga":66,"pts":2}],"games":[{"round":1,"date":"2026-10-19","time":"16:00","opp":"מכבי ב\"ש","gf":7,"ga":1},{"round":2,"date":"2026-10-26","time":"18:00","opp":"גילת ע\"ש נאור סיבוני","gf":2,"ga":1},{"round":3,"date":"2026-11-02","time":"19:00","opp":"שדות נגב","gf":2,"ga":1},{"round":4,"date":"2026-11-09","time":"16:00","opp":"רמת נגב 2","gf":6,"ga":1},{"round":5,"date":"2026-11-16","time":"19:00","opp":"הפועל ב\"ש 3","gf":3,"ga":2},{"round":6,"date":"2026-11-23","time":"19:00","opp":"מ.כ. מיתר 2","gf":9,"ga":2},{"round":7,"date":"2026-11-30","time":"17:00","opp":"רמת נגב 1","gf":3,"ga":7},{"round":8,"date":"2026-12-07","time":"19:00","opp":"הפועל אשכול","gf":12,"ga":1},{"round":9,"date":"2026-12-14","time":"17:00","opp":"מ.ס. ב\"ש","gf":13,"ga":0},{"round":10,"date":"2026-12-21","time":"17:00","opp":"מ.כ. מיתר 2","gf":5,"ga":1},{"round":11,"date":"2026-12-28","time":"19:00","opp":"להבים 2","gf":null,"ga":null},{"round":12,"date":"2027-01-04","time":"19:00","opp":"עומר","gf":null,"ga":null}],"others":[{"round":1,"date":"2026-10-19","time":"16:00","a":"להבים 1","b":"גילת ע\"ש נאור סיבוני","sa":9,"sb":1},{"round":1,"date":"2026-10-19","time":"17:00","a":"הפועל אשכול","b":"מ.ס. ב\"ש","sa":2,"sb":0},{"round":1,"date":"2026-10-19","time":"17:00","a":"מ.כ. מיתר 2","b":"להבים 2","sa":1,"sb":6},{"round":1,"date":"2026-10-19","time":"18:00","a":"רמת נגב 1","b":"מ.כ. מיתר 1","sa":11,"sb":0},{"round":1,"date":"2026-10-19","time":"18:00","a":"הפועל באר שבע 2","b":"שדות נגב","sa":1,"sb":5},{"round":1,"date":"2026-10-19","time":"19:00","a":"רמות כלניות","b":"רמת נגב 2","sa":6,"sb":6},{"round":1,"date":"2026-10-19","time":"19:00","a":"הפועל ב\"ש 3","b":"עומר","sa":3,"sb":2},{"round":2,"date":"2026-10-26","time":"16:00","a":"הפועל אשכול","b":"מ.כ. מיתר 1","sa":5,"sb":5},{"round":2,"date":"2026-10-26","time":"16:00","a":"להבים 2","b":"רמת נגב 1","sa":0,"sb":11},{"round":2,"date":"2026-10-26","time":"17:00","a":"להבים 1","b":"שדות נגב","sa":4,"sb":2},{"round":2,"date":"2026-10-26","time":"17:00","a":"עומר","b":"מ.כ. מיתר 2","sa":4,"sb":2},{"round":2,"date":"2026-10-26","time":"18:00","a":"רמת נגב 2","b":"הפועל באר שבע 2","sa":4,"sb":3},{"round":2,"date":"2026-10-26","time":"19:00","a":"מכבי ב\"ש","b":"מ.ס. ב\"ש","sa":4,"sb":1},{"round":2,"date":"2026-10-26","time":"19:00","a":"הפועל ב\"ש 3","b":"רמות כלניות","sa":4,"sb":7},{"round":3,"date":"2026-11-02","time":"16:00","a":"רמת נגב 2","b":"להבים 1","sa":2,"sb":5},{"round":3,"date":"2026-11-02","time":"16:00","a":"רמת נגב 1","b":"עומר","sa":14,"sb":0},{"round":3,"date":"2026-11-02","time":"17:00","a":"מ.ס. ב\"ש","b":"מ.כ. מיתר 1","sa":0,"sb":4},{"round":3,"date":"2026-11-02","time":"17:00","a":"הפועל אשכול","b":"להבים 2","sa":3,"sb":8},{"round":3,"date":"2026-11-02","time":"18:00","a":"מ.כ. מיתר 2","b":"רמות כלניות","sa":6,"sb":13},{"round":3,"date":"2026-11-02","time":"18:00","a":"גילת ע\"ש נאור סיבוני","b":"מכבי ב\"ש","sa":1,"sb":3},{"round":3,"date":"2026-11-02","time":"19:00","a":"הפועל באר שבע 2","b":"הפועל ב\"ש 3","sa":2,"sb":3},{"round":4,"date":"2026-11-09","time":"16:00","a":"גילת ע\"ש נאור סיבוני","b":"שדות נגב","sa":2,"sb":2},{"round":4,"date":"2026-11-09","time":"17:00","a":"רמת נגב 1","b":"רמות כלניות","sa":12,"sb":0},{"round":4,"date":"2026-11-09","time":"17:00","a":"הפועל באר שבע 2","b":"מ.כ. מיתר 2","sa":5,"sb":0},{"round":4,"date":"2026-11-09","time":"18:00","a":"מ.כ. מיתר 1","b":"מכבי ב\"ש","sa":1,"sb":5},{"round":4,"date":"2026-11-09","time":"18:00","a":"הפועל אשכול","b":"עומר","sa":7,"sb":2},{"round":4,"date":"2026-11-09","time":"19:00","a":"מ.ס. ב\"ש","b":"להבים 2","sa":2,"sb":1},{"round":4,"date":"2026-11-09","time":"19:00","a":"הפועל ב\"ש 3","b":"להבים 1","sa":3,"sb":7},{"round":5,"date":"2026-11-16","time":"16:00","a":"להבים 2","b":"מ.כ. מיתר 1","sa":3,"sb":4},{"round":5,"date":"2026-11-16","time":"16:00","a":"הפועל אשכול","b":"רמות כלניות","sa":4,"sb":8},{"round":5,"date":"2026-11-16","time":"17:00","a":"גילת ע\"ש נאור סיבוני","b":"רמת נגב 2","sa":1,"sb":5},{"round":5,"date":"2026-11-16","time":"17:00","a":"להבים 1","b":"מ.כ. מיתר 2","sa":11,"sb":1},{"round":5,"date":"2026-11-16","time":"18:00","a":"רמת נגב 1","b":"הפועל באר שבע 2","sa":4,"sb":1},{"round":5,"date":"2026-11-16","time":"18:00","a":"עומר","b":"מ.ס. ב\"ש","sa":1,"sb":5},{"round":5,"date":"2026-11-16","time":"19:00","a":"שדות נגב","b":"מכבי ב\"ש","sa":1,"sb":2},{"round":6,"date":"2026-11-23","time":"16:00","a":"להבים 2","b":"מכבי ב\"ש","sa":4,"sb":3},{"round":6,"date":"2026-11-23","time":"16:00","a":"שדות נגב","b":"רמת נגב 2","sa":null,"sb":null},{"round":6,"date":"2026-11-23","time":"17:00","a":"מ.ס. ב\"ש","b":"רמות כלניות","sa":3,"sb":3},{"round":6,"date":"2026-11-23","time":"17:00","a":"להבים 1","b":"רמת נגב 1","sa":2,"sb":8},{"round":6,"date":"2026-11-23","time":"18:00","a":"מ.כ. מיתר 1","b":"עומר","sa":8,"sb":0},{"round":6,"date":"2026-11-23","time":"18:00","a":"הפועל אשכול","b":"הפועל באר שבע 2","sa":2,"sb":5},{"round":6,"date":"2026-11-23","time":"19:00","a":"הפועל ב\"ש 3","b":"גילת ע\"ש נאור סיבוני","sa":6,"sb":2},{"round":7,"date":"2026-11-30","time":"16:00","a":"גילת ע\"ש נאור סיבוני","b":"מ.כ. מיתר 2","sa":1,"sb":1},{"round":7,"date":"2026-11-30","time":"16:00","a":"שדות נגב","b":"הפועל ב\"ש 3","sa":5,"sb":3},{"round":7,"date":"2026-11-30","time":"17:00","a":"מ.כ. מיתר 1","b":"רמות כלניות","sa":6,"sb":2},{"round":7,"date":"2026-11-30","time":"18:00","a":"מ.ס. ב\"ש","b":"הפועל באר שבע 2","sa":1,"sb":1},{"round":7,"date":"2026-11-30","time":"18:00","a":"הפועל אשכול","b":"להבים 1","sa":2,"sb":8},{"round":7,"date":"2026-11-30","time":"19:00","a":"רמת נגב 2","b":"מכבי ב\"ש","sa":4,"sb":5},{"round":7,"date":"2026-11-30","time":"19:00","a":"עומר","b":"להבים 2","sa":1,"sb":8},{"round":8,"date":"2026-12-07","time":"16:00","a":"עומר","b":"מכבי ב\"ש","sa":1,"sb":10},{"round":8,"date":"2026-12-07","time":"16:00","a":"להבים 2","b":"רמות כלניות","sa":4,"sb":3},{"round":8,"date":"2026-12-07","time":"17:00","a":"מ.כ. מיתר 2","b":"שדות נגב","sa":0,"sb":3},{"round":8,"date":"2026-12-07","time":"17:00","a":"הפועל ב\"ש 3","b":"רמת נגב 2","sa":3,"sb":5},{"round":8,"date":"2026-12-07","time":"18:00","a":"מ.ס. ב\"ש","b":"להבים 1","sa":1,"sb":5},{"round":8,"date":"2026-12-07","time":"18:00","a":"גילת ע\"ש נאור סיבוני","b":"רמת נגב 1","sa":0,"sb":4},{"round":8,"date":"2026-12-07","time":"19:00","a":"מ.כ. מיתר 1","b":"הפועל באר שבע 2","sa":0,"sb":3},{"round":9,"date":"2026-12-14","time":"16:00","a":"גילת ע\"ש נאור סיבוני","b":"הפועל אשכול","sa":0,"sb":3},{"round":9,"date":"2026-12-14","time":"16:00","a":"הפועל באר שבע 2","b":"להבים 2","sa":3,"sb":1},{"round":9,"date":"2026-12-14","time":"17:00","a":"מ.כ. מיתר 1","b":"להבים 1","sa":1,"sb":4},{"round":9,"date":"2026-12-14","time":"18:00","a":"רמת נגב 1","b":"שדות נגב","sa":6,"sb":0},{"round":9,"date":"2026-12-14","time":"18:00","a":"רמת נגב 2","b":"מ.כ. מיתר 2","sa":4,"sb":4},{"round":9,"date":"2026-12-14","time":"19:00","a":"רמות כלניות","b":"עומר","sa":6,"sb":1},{"round":9,"date":"2026-12-14","time":"19:00","a":"הפועל ב\"ש 3","b":"מכבי ב\"ש","sa":2,"sb":8},{"round":10,"date":"2026-12-21","time":"16:00","a":"עומר","b":"הפועל באר שבע 2","sa":1,"sb":3},{"round":10,"date":"2026-12-21","time":"16:00","a":"הפועל ב\"ש 3","b":"מ.כ. מיתר 1","sa":2,"sb":3},{"round":10,"date":"2026-12-21","time":"17:00","a":"שדות נגב","b":"הפועל אשכול","sa":6,"sb":3},{"round":10,"date":"2026-12-21","time":"18:00","a":"מ.ס. ב\"ש","b":"גילת ע\"ש נאור סיבוני","sa":3,"sb":0},{"round":10,"date":"2026-12-21","time":"18:00","a":"רמות כלניות","b":"מכבי ב\"ש","sa":3,"sb":11},{"round":10,"date":"2026-12-21","time":"19:00","a":"רמת נגב 2","b":"רמת נגב 1","sa":null,"sb":null},{"round":10,"date":"2026-12-21","time":"19:00","a":"להבים 2","b":"להבים 1","sa":null,"sb":null},{"round":11,"date":"2026-12-28","time":"16:00","a":"רמת נגב 2","b":"הפועל אשכול","sa":null,"sb":null},{"round":11,"date":"2026-12-28","time":"16:00","a":"מ.כ. מיתר 1","b":"גילת ע\"ש נאור סיבוני","sa":null,"sb":null},{"round":11,"date":"2026-12-28","time":"17:00","a":"מ.כ. מיתר 2","b":"מכבי ב\"ש","sa":null,"sb":null},{"round":11,"date":"2026-12-28","time":"17:00","a":"הפועל ב\"ש 3","b":"רמת נגב 1","sa":null,"sb":null},{"round":11,"date":"2026-12-28","time":"18:00","a":"עומר","b":"להבים 1","sa":null,"sb":null},{"round":11,"date":"2026-12-28","time":"18:00","a":"שדות נגב","b":"מ.ס. ב\"ש","sa":null,"sb":null},{"round":11,"date":"2026-12-28","time":"19:00","a":"רמות כלניות","b":"הפועל באר שבע 2","sa":null,"sb":null},{"round":12,"date":"2027-01-04","time":"16:00","a":"הפועל באר שבע 2","b":"מכבי ב\"ש","sa":null,"sb":null},{"round":12,"date":"2027-01-04","time":"16:00","a":"רמת נגב 1","b":"מ.כ. מיתר 2","sa":null,"sb":null},{"round":12,"date":"2027-01-04","time":"17:00","a":"להבים 2","b":"גילת ע\"ש נאור סיבוני","sa":null,"sb":null},{"round":12,"date":"2027-01-04","time":"17:00","a":"רמת נגב 2","b":"מ.ס. ב\"ש","sa":null,"sb":null},{"round":12,"date":"2027-01-04","time":"18:00","a":"שדות נגב","b":"מ.כ. מיתר 1","sa":null,"sb":null},{"round":12,"date":"2027-01-04","time":"18:00","a":"הפועל ב\"ש 3","b":"הפועל אשכול","sa":null,"sb":null},{"round":12,"date":"2027-01-04","time":"19:00","a":"רמות כלניות","b":"להבים 1","sa":null,"sb":null}]};
+const SNAPSHOT = {"updated":"2026-12-22T20:44:11+00:00","teamId":873,"team":"הפועל באר שבע 1","table":[{"id":879,"name":"רמת נגב 1","p":9,"w":9,"d":0,"l":0,"gf":77,"ga":6,"pts":18},{"id":873,"name":"הפועל באר שבע 1","p":10,"w":9,"d":0,"l":1,"gf":62,"ga":17,"pts":18},{"id":884,"name":"להבים 1","p":9,"w":8,"d":0,"l":1,"gf":55,"ga":21,"pts":16},{"id":946,"name":"מכבי ב\"ש","p":10,"w":8,"d":0,"l":2,"gf":52,"ga":25,"pts":16},{"id":874,"name":"הפועל באר שבע 2","p":10,"w":5,"d":1,"l":4,"gf":27,"ga":21,"pts":11},{"id":959,"name":"מ.כ. מיתר 1","p":10,"w":5,"d":1,"l":4,"gf":32,"ga":35,"pts":11},{"id":881,"name":"להבים 2","p":9,"w":5,"d":0,"l":4,"gf":35,"ga":31,"pts":10},{"id":885,"name":"רמות כלניות","p":10,"w":4,"d":2,"l":4,"gf":51,"ga":57,"pts":10},{"id":961,"name":"שדות נגב","p":9,"w":4,"d":1,"l":4,"gf":25,"ga":23,"pts":9},{"id":880,"name":"רמת נגב 2","p":8,"w":3,"d":2,"l":3,"gf":31,"ga":33,"pts":8},{"id":963,"name":"מ.ס. ב\"ש","p":10,"w":3,"d":2,"l":5,"gf":16,"ga":34,"pts":8},{"id":876,"name":"הפועל אשכול","p":10,"w":3,"d":1,"l":6,"gf":32,"ga":54,"pts":7},{"id":958,"name":"הפועל ב\"ש 3","p":10,"w":3,"d":0,"l":7,"gf":31,"ga":44,"pts":6},{"id":947,"name":"גילת ע\"ש נאור סיבוני","p":10,"w":0,"d":2,"l":8,"gf":9,"ga":38,"pts":2},{"id":960,"name":"מ.כ. מיתר 2","p":10,"w":0,"d":2,"l":8,"gf":18,"ga":61,"pts":2},{"id":962,"name":"עומר","p":10,"w":1,"d":0,"l":9,"gf":13,"ga":66,"pts":2}],"games":[{"round":1,"date":"2026-10-19","time":"16:00","opp":"מכבי ב\"ש","gf":7,"ga":1},{"round":2,"date":"2026-10-26","time":"18:00","opp":"גילת ע\"ש נאור סיבוני","gf":2,"ga":1},{"round":3,"date":"2026-11-02","time":"19:00","opp":"שדות נגב","gf":2,"ga":1},{"round":4,"date":"2026-11-09","time":"16:00","opp":"רמת נגב 2","gf":6,"ga":1},{"round":5,"date":"2026-11-16","time":"19:00","opp":"הפועל ב\"ש 3","gf":3,"ga":2},{"round":6,"date":"2026-11-23","time":"19:00","opp":"מ.כ. מיתר 2","gf":9,"ga":2},{"round":7,"date":"2026-11-30","time":"17:00","opp":"רמת נגב 1","gf":3,"ga":7},{"round":8,"date":"2026-12-07","time":"19:00","opp":"הפועל אשכול","gf":12,"ga":1},{"round":9,"date":"2026-12-14","time":"17:00","opp":"מ.ס. ב\"ש","gf":13,"ga":0},{"round":10,"date":"2026-12-21","time":"17:00","opp":"מ.כ. מיתר 2","gf":5,"ga":1},{"round":11,"date":"2026-12-28","time":"19:00","opp":"להבים 2","gf":null,"ga":null},{"round":12,"date":"2027-01-04","time":"19:00","opp":"עומר","gf":null,"ga":null}],"others":[{"round":1,"date":"2026-10-19","time":"16:00","a":"להבים 1","b":"גילת ע\"ש נאור סיבוני","sa":9,"sb":1},{"round":1,"date":"2026-10-19","time":"17:00","a":"הפועל אשכול","b":"מ.ס. ב\"ש","sa":2,"sb":0},{"round":1,"date":"2026-10-19","time":"17:00","a":"מ.כ. מיתר 2","b":"להבים 2","sa":1,"sb":6},{"round":1,"date":"2026-10-19","time":"18:00","a":"רמת נגב 1","b":"מ.כ. מיתר 1","sa":11,"sb":0},{"round":1,"date":"2026-10-19","time":"18:00","a":"הפועל באר שבע 2","b":"שדות נגב","sa":1,"sb":5},{"round":1,"date":"2026-10-19","time":"19:00","a":"רמות כלניות","b":"רמת נגב 2","sa":6,"sb":6},{"round":1,"date":"2026-10-19","time":"19:00","a":"הפועל ב\"ש 3","b":"עומר","sa":3,"sb":2},{"round":2,"date":"2026-10-26","time":"16:00","a":"הפועל אשכול","b":"מ.כ. מיתר 1","sa":5,"sb":5},{"round":2,"date":"2026-10-26","time":"16:00","a":"להבים 2","b":"רמת נגב 1","sa":0,"sb":11},{"round":2,"date":"2026-10-26","time":"17:00","a":"להבים 1","b":"שדות נגב","sa":4,"sb":2},{"round":2,"date":"2026-10-26","time":"17:00","a":"עומר","b":"מ.כ. מיתר 2","sa":4,"sb":2},{"round":2,"date":"2026-10-26","time":"18:00","a":"רמת נגב 2","b":"הפועל באר שבע 2","sa":4,"sb":3},{"round":2,"date":"2026-10-26","time":"19:00","a":"מכבי ב\"ש","b":"מ.ס. ב\"ש","sa":4,"sb":1},{"round":2,"date":"2026-10-26","time":"19:00","a":"הפועל ב\"ש 3","b":"רמות כלניות","sa":4,"sb":7},{"round":3,"date":"2026-11-02","time":"16:00","a":"רמת נגב 2","b":"להבים 1","sa":2,"sb":5},{"round":3,"date":"2026-11-02","time":"16:00","a":"רמת נגב 1","b":"עומר","sa":14,"sb":0},{"round":3,"date":"2026-11-02","time":"17:00","a":"מ.ס. ב\"ש","b":"מ.כ. מיתר 1","sa":0,"sb":4},{"round":3,"date":"2026-11-02","time":"17:00","a":"הפועל אשכול","b":"להבים 2","sa":3,"sb":8},{"round":3,"date":"2026-11-02","time":"18:00","a":"מ.כ. מיתר 2","b":"רמות כלניות","sa":6,"sb":13},{"round":3,"date":"2026-11-02","time":"18:00","a":"גילת ע\"ש נאור סיבוני","b":"מכבי ב\"ש","sa":1,"sb":3},{"round":3,"date":"2026-11-02","time":"19:00","a":"הפועל באר שבע 2","b":"הפועל ב\"ש 3","sa":2,"sb":3},{"round":4,"date":"2026-11-09","time":"16:00","a":"גילת ע\"ש נאור סיבוני","b":"שדות נגב","sa":2,"sb":2},{"round":4,"date":"2026-11-09","time":"17:00","a":"רמת נגב 1","b":"רמות כלניות","sa":12,"sb":0},{"round":4,"date":"2026-11-09","time":"17:00","a":"הפועל באר שבע 2","b":"מ.כ. מיתר 2","sa":5,"sb":0},{"round":4,"date":"2026-11-09","time":"18:00","a":"מ.כ. מיתר 1","b":"מכבי ב\"ש","sa":1,"sb":5},{"round":4,"date":"2026-11-09","time":"18:00","a":"הפועל אשכול","b":"עומר","sa":7,"sb":2},{"round":4,"date":"2026-11-09","time":"19:00","a":"מ.ס. ב\"ש","b":"להבים 2","sa":2,"sb":1},{"round":4,"date":"2026-11-09","time":"19:00","a":"הפועל ב\"ש 3","b":"להבים 1","sa":3,"sb":7},{"round":5,"date":"2026-11-16","time":"16:00","a":"להבים 2","b":"מ.כ. מיתר 1","sa":3,"sb":4},{"round":5,"date":"2026-11-16","time":"16:00","a":"הפועל אשכול","b":"רמות כלניות","sa":4,"sb":8},{"round":5,"date":"2026-11-16","time":"17:00","a":"גילת ע\"ש נאור סיבוני","b":"רמת נגב 2","sa":1,"sb":5},{"round":5,"date":"2026-11-16","time":"17:00","a":"להבים 1","b":"מ.כ. מיתר 2","sa":11,"sb":1},{"round":5,"date":"2026-11-16","time":"18:00","a":"רמת נגב 1","b":"הפועל באר שבע 2","sa":4,"sb":1},{"round":5,"date":"2026-11-16","time":"18:00","a":"עומר","b":"מ.ס. ב\"ש","sa":1,"sb":5},{"round":5,"date":"2026-11-16","time":"19:00","a":"שדות נגב","b":"מכבי ב\"ש","sa":1,"sb":2},{"round":6,"date":"2026-11-23","time":"16:00","a":"להבים 2","b":"מכבי ב\"ש","sa":4,"sb":3},{"round":6,"date":"2026-11-23","time":"16:00","a":"שדות נגב","b":"רמת נגב 2","sa":null,"sb":null},{"round":6,"date":"2026-11-23","time":"17:00","a":"מ.ס. ב\"ש","b":"רמות כלניות","sa":3,"sb":3},{"round":6,"date":"2026-11-23","time":"17:00","a":"להבים 1","b":"רמת נגב 1","sa":2,"sb":8},{"round":6,"date":"2026-11-23","time":"18:00","a":"מ.כ. מיתר 1","b":"עומר","sa":8,"sb":0},{"round":6,"date":"2026-11-23","time":"18:00","a":"הפועל אשכול","b":"הפועל באר שבע 2","sa":2,"sb":5},{"round":6,"date":"2026-11-23","time":"19:00","a":"הפועל ב\"ש 3","b":"גילת ע\"ש נאור סיבוני","sa":6,"sb":2},{"round":7,"date":"2026-11-30","time":"16:00","a":"גילת ע\"ש נאור סיבוני","b":"מ.כ. מיתר 2","sa":1,"sb":1},{"round":7,"date":"2026-11-30","time":"16:00","a":"שדות נגב","b":"הפועל ב\"ש 3","sa":5,"sb":3},{"round":7,"date":"2026-11-30","time":"17:00","a":"מ.כ. מיתר 1","b":"רמות כלניות","sa":6,"sb":2},{"round":7,"date":"2026-11-30","time":"18:00","a":"מ.ס. ב\"ש","b":"הפועל באר שבע 2","sa":1,"sb":1},{"round":7,"date":"2026-11-30","time":"18:00","a":"הפועל אשכול","b":"להבים 1","sa":2,"sb":8},{"round":7,"date":"2026-11-30","time":"19:00","a":"רמת נגב 2","b":"מכבי ב\"ש","sa":4,"sb":5},{"round":7,"date":"2026-11-30","time":"19:00","a":"עומר","b":"להבים 2","sa":1,"sb":8},{"round":8,"date":"2026-12-07","time":"16:00","a":"עומר","b":"מכבי ב\"ש","sa":1,"sb":10},{"round":8,"date":"2026-12-07","time":"16:00","a":"להבים 2","b":"רמות כלניות","sa":4,"sb":3},{"round":8,"date":"2026-12-07","time":"17:00","a":"מ.כ. מיתר 2","b":"שדות נגב","sa":0,"sb":3},{"round":8,"date":"2026-12-07","time":"17:00","a":"הפועל ב\"ש 3","b":"רמת נגב 2","sa":3,"sb":5},{"round":8,"date":"2026-12-07","time":"18:00","a":"מ.ס. ב\"ש","b":"להבים 1","sa":1,"sb":5},{"round":8,"date":"2026-12-07","time":"18:00","a":"גילת ע\"ש נאור סיבוני","b":"רמת נגב 1","sa":0,"sb":4},{"round":8,"date":"2026-12-07","time":"19:00","a":"מ.כ. מיתר 1","b":"הפועל באר שבע 2","sa":0,"sb":3},{"round":9,"date":"2026-12-14","time":"16:00","a":"גילת ע\"ש נאור סיבוני","b":"הפועל אשכול","sa":0,"sb":3},{"round":9,"date":"2026-12-14","time":"16:00","a":"הפועל באר שבע 2","b":"להבים 2","sa":3,"sb":1},{"round":9,"date":"2026-12-14","time":"17:00","a":"מ.כ. מיתר 1","b":"להבים 1","sa":1,"sb":4},{"round":9,"date":"2026-12-14","time":"18:00","a":"רמת נגב 1","b":"שדות נגב","sa":6,"sb":0},{"round":9,"date":"2026-12-14","time":"18:00","a":"רמת נגב 2","b":"מ.כ. מיתר 2","sa":4,"sb":4},{"round":9,"date":"2026-12-14","time":"19:00","a":"רמות כלניות","b":"עומר","sa":6,"sb":1},{"round":9,"date":"2026-12-14","time":"19:00","a":"הפועל ב\"ש 3","b":"מכבי ב\"ש","sa":2,"sb":8},{"round":10,"date":"2026-12-21","time":"16:00","a":"עומר","b":"הפועל באר שבע 2","sa":1,"sb":3},{"round":10,"date":"2026-12-21","time":"16:00","a":"הפועל ב\"ש 3","b":"מ.כ. מיתר 1","sa":2,"sb":3},{"round":10,"date":"2026-12-21","time":"17:00","a":"שדות נגב","b":"הפועל אשכול","sa":6,"sb":3},{"round":10,"date":"2026-12-21","time":"18:00","a":"מ.ס. ב\"ש","b":"גילת ע\"ש נאור סיבוני","sa":3,"sb":0},{"round":10,"date":"2026-12-21","time":"18:00","a":"רמות כלניות","b":"מכבי ב\"ש","sa":3,"sb":11},{"round":10,"date":"2026-12-21","time":"19:00","a":"רמת נגב 2","b":"רמת נגב 1","sa":null,"sb":null},{"round":10,"date":"2026-12-21","time":"19:00","a":"להבים 2","b":"להבים 1","sa":null,"sb":null},{"round":11,"date":"2026-12-28","time":"16:00","a":"רמת נגב 2","b":"הפועל אשכול","sa":null,"sb":null},{"round":11,"date":"2026-12-28","time":"16:00","a":"מ.כ. מיתר 1","b":"גילת ע\"ש נאור סיבוני","sa":null,"sb":null},{"round":11,"date":"2026-12-28","time":"17:00","a":"מ.כ. מיתר 2","b":"מכבי ב\"ש","sa":null,"sb":null},{"round":11,"date":"2026-12-28","time":"17:00","a":"הפועל ב\"ש 3","b":"רמת נגב 1","sa":null,"sb":null},{"round":11,"date":"2026-12-28","time":"18:00","a":"עומר","b":"להבים 1","sa":null,"sb":null},{"round":11,"date":"2026-12-28","time":"18:00","a":"שדות נגב","b":"מ.ס. ב\"ש","sa":null,"sb":null},{"round":11,"date":"2026-12-28","time":"19:00","a":"רמות כלניות","b":"הפועל באר שבע 2","sa":null,"sb":null},{"round":12,"date":"2027-01-04","time":"16:00","a":"הפועל באר שבע 2","b":"מכבי ב\"ש","sa":null,"sb":null},{"round":12,"date":"2027-01-04","time":"16:00","a":"רמת נגב 1","b":"מ.כ. מיתר 2","sa":null,"sb":null},{"round":12,"date":"2027-01-04","time":"17:00","a":"להבים 2","b":"גילת ע\"ש נאור סיבוני","sa":null,"sb":null},{"round":12,"date":"2027-01-04","time":"17:00","a":"רמת נגב 2","b":"מ.ס. ב\"ש","sa":null,"sb":null},{"round":12,"date":"2027-01-04","time":"18:00","a":"שדות נגב","b":"מ.כ. מיתר 1","sa":null,"sb":null},{"round":12,"date":"2027-01-04","time":"18:00","a":"הפועל ב\"ש 3","b":"הפועל אשכול","sa":null,"sb":null},{"round":12,"date":"2027-01-04","time":"19:00","a":"רמות כלניות","b":"להבים 1","sa":null,"sb":null}]};
 /*SNAPSHOT_END*/
 
 const PREVIEW = false;
